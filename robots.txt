@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://bishusuchi.github.io/Unsensored-model/sitemap.xml
+Sitemap: https://unsensored-model.github.io/sitemap.xml
