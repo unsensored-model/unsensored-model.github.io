@@ -12,7 +12,7 @@ var lastFocus = null;
 function q(s){ return pop.querySelector(s); }
 function show(){
   if (!pop || unlockedNow) { root.classList.remove("fl-wall"); return; }
-  if (/bot|crawl|spider|preview|facebookexternalhit|twitter|slack|discord|telegram|whatsapp/i.test(navigator.userAgent)) { root.classList.remove("fl-wall"); return; }
+  if (/bot\b|bot\/|crawler|spider|facebookexternalhit|embedly|quora link preview|outbrain|pinterest\/0\.|vkShare|W3C_Validator|inspectiontool/i.test(navigator.userAgent)) { root.classList.remove("fl-wall"); return; }
   lastFocus = document.activeElement;
   pop.hidden = false;
   root.classList.add("fl-wall");

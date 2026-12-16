@@ -64,7 +64,7 @@ def head(title, desc, url, img, alt):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Mono:wght@500&family=DM+Sans:opsz,wght@9..40,400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
-<script>try{{var t=localStorage.getItem("fl-theme");if(t)document.documentElement.setAttribute("data-theme",t)}}catch(e){{}}</script><script>(function(){{var d=document.documentElement;if(!/bot|crawl|spider|preview|facebookexternalhit|twitter|slack|discord|telegram|whatsapp/i.test(navigator.userAgent))d.classList.add("fl-wall")}})();</script>
+<script>try{{var t=localStorage.getItem("fl-theme");if(t)document.documentElement.setAttribute("data-theme",t)}}catch(e){{}}</script><script>(function(){{var d=document.documentElement;if(!/bot\\b|bot\/|crawler|spider|facebookexternalhit|embedly|quora link preview|outbrain|pinterest\/0\.|vkShare|W3C_Validator|inspectiontool/i.test(navigator.userAgent))d.classList.add("fl-wall")}})();</script>
 '''
 
 def header():
@@ -195,7 +195,7 @@ def model_page(m):
 <html lang="en" data-theme="light">
 <head>
 {head(t, og_desc(m), url, f"{BASE}/og/{m['id']}.png", m["n"] + ", " + KL[m["k"]][1] + ", picked by @" + HANDLE)}
-<script>if(!/bot|crawl|spider|preview|facebookexternalhit|twitter|slack|discord|telegram|whatsapp/i.test(navigator.userAgent)&&location.search.indexOf("stay")<0)location.replace("/#m/{m['id']}");</script>
+<script>if(!/bot\\b|bot\/|crawler|spider|facebookexternalhit|embedly|quora link preview|outbrain|pinterest\/0\.|vkShare|W3C_Validator|inspectiontool/i.test(navigator.userAgent)&&location.search.indexOf("stay")<0)location.replace("/#m/{m['id']}");</script>
 </head>
 <body>
 {header()}
