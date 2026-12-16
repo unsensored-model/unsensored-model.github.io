@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bishusuchi.github.io/Unsensored-model/sitemap.xml
