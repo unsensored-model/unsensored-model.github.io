@@ -200,3 +200,11 @@ h2{font:800 clamp(30px,7vw,46px)/1 var(--f-d);letter-spacing:-.035em;margin:8px 
 .mpage .panel .sh-head{border-radius:0}
 .back{display:inline-block;margin:0 0 14px;font-weight:700}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+.bfree{background:#16130F;color:#FFD650;border-radius:6px;padding:2px 6px;font-weight:700;letter-spacing:.08em}
+.bnew{background:#fff;color:#16130F;border:2px solid #16130F;border-radius:6px;padding:1px 5px;font-weight:700}
+.door .fr{font:700 11px var(--f-m);font-style:normal;background:#16130F;color:#FFD650;border-radius:6px;padding:3px 6px;vertical-align:middle;letter-spacing:.06em}
+.older{margin:18px 0 0;border:var(--bw) dashed color-mix(in srgb,var(--line) 45%,transparent);border-radius:var(--r);padding:12px}
+.older summary{cursor:pointer;font:700 15px var(--f-b);padding:4px 2px}
+.older[open] summary{margin-bottom:12px}
+.oldnote{background:var(--bg2);border:var(--bw) solid var(--line);border-radius:14px;padding:10px 12px;margin:0 0 14px;font-size:14px}

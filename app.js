@@ -22,12 +22,12 @@ $$("[data-follow]").forEach(function(a){ a.href = FOLLOW; a.target = "_blank"; a
 $$("[data-av]").forEach(function(i){ i.src = AV; i.alt = "@" + HANDLE; });
 
 /* counts */
-function count(k){ return ITEMS.filter(function(m){ return k === "all" || m.k === k; }).length; }
+function count(k, cur){ return ITEMS.filter(function(m){ return (k === "all" || m.k === k) && !(cur && m.old); }).length; }
 $$("[data-total]").forEach(function(e){ e.textContent = ITEMS.length; });
 
 /* doors */
 $("#doors").innerHTML = KINDS.map(function(k){
-  return '<button class="door k-' + k[0] + '" type="button" data-kind="' + k[0] + '"><b>' + esc(k[1]) + '</b><small>' + esc(k[2]) + '</small><span class="n">' + count(k[0]) + '</span></button>';
+  return '<button class="door k-' + k[0] + '" type="button" data-kind="' + k[0] + '"><b>' + esc(k[1]) + '</b><small>' + esc(k[2]) + '</small><span class="n">' + count(k[0], 1) + (k[0] !== "hosted" ? ' <i class="fr">FREE</i>' : '') + '</span></button>';
 }).join("");
 $$("#doors .door").forEach(function(b){ b.addEventListener("click", function(){ setKind(b.dataset.kind); $("#browse").scrollIntoView({behavior:"smooth"}); }); });
 
@@ -36,7 +36,7 @@ $("#kinds").innerHTML = [["all","All"]].concat(KINDS.map(function(k){ return [k[
   return '<button class="chip" type="button" data-k="' + k[0] + '" aria-pressed="false">' + esc(k[1]) + '<em>' + count(k[0]) + '</em></button>';
 }).join("");
 $$("#kinds .chip").forEach(function(b){ b.addEventListener("click", function(){ setKind(b.dataset.k); }); });
-var GPUS = [[0,"Any"],[8,"8 GB"],[12,"12 GB"],[16,"16 GB"],[24,"24 GB"],[48,"48 GB+"]];
+var GPUS = [[0,"Any"],[4,"4 GB"],[8,"8 GB"],[12,"12 GB"],[16,"16 GB"],[24,"24 GB"],[48,"48 GB+"],[999,"Server"]];
 $("#gpus").innerHTML = GPUS.map(function(g){ return '<button class="chip" type="button" data-g="' + g[0] + '" aria-pressed="' + (g[0] === 0) + '">' + g[1] + '</button>'; }).join("");
 $$("#gpus .chip").forEach(function(b){ b.addEventListener("click", function(){ state.gpu = +b.dataset.g; $$("#gpus .chip").forEach(function(c){ c.setAttribute("aria-pressed", c === b); }); render(); }); });
 $("#sort").addEventListener("change", function(e){ state.sort = e.target.value; render(); });
@@ -66,7 +66,7 @@ function order(){ var o = []; var v = sorted(visible()); KINDS.forEach(function(
 function card(m){
   var foot = m.k === "hosted" ? '<span><b>' + esc(m.prov) + '</b> · cheapest</span>' : '<span>' + esc(m.sub) + '</span>';
   return '<button class="card" type="button" data-id="' + m.id + '" aria-label="' + esc(m.n) + ', open details">' +
-    '<span class="band k-' + m.k + '">' + esc(KL[m.k][1]) + (m.adult ? ' <span class="badge18">18+</span>' : '') + '<span class="tag">' + esc(m.tag) + '</span></span>' +
+    '<span class="band k-' + m.k + '">' + (m.free ? '<span class="bfree">FREE</span>' : esc(KL[m.k][1])) + (m.new ? ' <span class="bnew">NEW</span>' : '') + (m.adult ? ' <span class="badge18">18+</span>' : '') + '<span class="tag">' + esc(m.tag) + '</span></span>' +
     '<span class="body"><h4>' + esc(m.n) + '</h4><p>' + esc(m.d) + '</p><span class="foot">' + foot + '<span class="go" aria-hidden="true">&rarr;</span></span></span></button>';
 }
 function render(){
@@ -75,18 +75,20 @@ function render(){
     var g = v.filter(function(m){ return m.k === k[0]; });
     if (!g.length) return;
     out += '<section class="group" aria-label="' + esc(k[1]) + '"><div class="group-h"><span class="dot k-' + k[0] + '"></span><h3>' + esc(k[1]) + '</h3><span>' + esc(k[2]) + '</span></div>';
+    var curr = g.filter(function(m){ return !m.old; }), olds = g.filter(function(m){ return m.old; });
     if (k[0] === "local" && state.sort === "mine"){
       var tiers = [];
-      g.forEach(function(m){ if (tiers.indexOf(m.tag) < 0) tiers.push(m.tag); });
-      tiers.forEach(function(t){ out += '<div class="sub-h">' + esc(t === "Big rig" ? "Big rig, 48 GB+" : t + " VRAM") + '</div><div class="grid">' + g.filter(function(m){ return m.tag === t; }).map(card).join("") + '</div>'; });
+      curr.slice().sort(function(a, b){ return a.vr - b.vr; }).forEach(function(m){ if (tiers.indexOf(m.tag) < 0) tiers.push(m.tag); });
+      tiers.forEach(function(t){ out += '<div class="sub-h">' + esc(t === "Server" ? "Server, 220 GB+" : t + " GPU") + '</div><div class="grid">' + curr.filter(function(m){ return m.tag === t; }).map(card).join("") + '</div>'; });
     } else if (k[0] === "hosted" && state.sort === "mine"){
-      var hs = g.slice().sort(function(a, b){ return a.pin - b.pin; });
+      var hs = curr.slice().sort(function(a, b){ return a.pin - b.pin; });
       var provs = [];
       hs.forEach(function(m){ if (provs.indexOf(m.prov) < 0) provs.push(m.prov); });
       provs.forEach(function(p){ out += '<div class="sub-h">Cheapest on ' + esc(p) + ', low to high</div><div class="grid">' + hs.filter(function(m){ return m.prov === p; }).map(card).join("") + '</div>'; });
-    } else {
-      out += '<div class="grid">' + g.map(card).join("") + '</div>';
+    } else if (curr.length) {
+      out += '<div class="grid">' + curr.map(card).join("") + '</div>';
     }
+    if (olds.length) out += '<details class="older"' + (state.q || !curr.length ? ' open' : '') + '><summary>Older picks that still work (' + olds.length + ')</summary><div class="grid">' + olds.map(card).join("") + '</div></details>';
     out += '</section>';
   });
   $("#list").innerHTML = out || '<div class="empty">Nothing matches. Try a shorter search or a bigger GPU.</div>';
@@ -123,7 +125,7 @@ function openM(id){
   if (!cur) lastFocus = document.activeElement;
   cur = m;
   var sh = $("#sheet");
-  $("#shKind").textContent = KL[m.k][1] + (m.adult ? " · 18+" : "");
+  $("#shKind").textContent = (m.free ? "FREE · " : "") + KL[m.k][1] + (m.new ? " · NEW" : "") + (m.old ? " · older pick" : "") + (m.adult ? " · 18+" : "");
   $("#shHead").className = "sh-head k-" + m.k;
   $("#shBody").innerHTML = sheetHTML(m);
   $("#shBody").scrollTop = 0;

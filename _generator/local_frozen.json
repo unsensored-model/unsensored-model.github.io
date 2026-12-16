@@ -1,0 +1,101 @@
+[
+ {
+  "slug": "dolphin-3-8b",
+  "tier": "8 GB",
+  "name": "Dolphin 3.0 Llama 3.1 8B",
+  "desc": "The classic uncensored assistant.",
+  "repo": "dphn/Dolphin3.0-Llama3.1-8B",
+  "ollama": "ollama run hf.co/dphn/Dolphin3.0-Llama3.1-8B",
+  "license": "llama3.1",
+  "onote": "Ollama runs a GGUF repo. The official repository publishes safetensors, not GGUF, so a GGUF repo may be needed.",
+  "vr": 8
+ },
+ {
+  "slug": "neuraldaredevil-8b",
+  "tier": "8 GB",
+  "name": "NeuralDaredevil 8B Abliterated",
+  "desc": "Refusals removed, still smart.",
+  "repo": "mlabonne/NeuralDaredevil-8B-abliterated",
+  "ollama": "ollama run hf.co/mlabonne/NeuralDaredevil-8B-abliterated",
+  "license": "llama3",
+  "onote": "Ollama runs a GGUF repo. The official repository publishes safetensors, not GGUF, so a GGUF repo may be needed.",
+  "vr": 8
+ },
+ {
+  "slug": "stheno-v3-2",
+  "tier": "8 GB",
+  "name": "L3 8B Stheno v3.2",
+  "desc": "Made for roleplay and stories.",
+  "repo": "Sao10K/L3-8B-Stheno-v3.2",
+  "ollama": "ollama run hf.co/Sao10K/L3-8B-Stheno-v3.2",
+  "license": "cc-by-nc-4.0",
+  "onote": "Ollama runs a GGUF repo. The official repository publishes safetensors, not GGUF, so a GGUF repo may be needed.",
+  "vr": 8
+ },
+ {
+  "slug": "gemma-3-12b",
+  "tier": "12 GB",
+  "name": "Gemma 3 12B Abliterated",
+  "desc": "Google's model without the guardrails.",
+  "repo": "mlabonne/gemma-3-12b-it-abliterated",
+  "ollama": "ollama run hf.co/mlabonne/gemma-3-12b-it-abliterated",
+  "license": "gemma",
+  "onote": "Ollama runs a GGUF repo. The official repository publishes safetensors, not GGUF, so a GGUF repo may be needed.",
+  "vr": 12
+ },
+ {
+  "slug": "deepseek-r1-14b",
+  "tier": "12 GB",
+  "name": "DeepSeek R1 Distill Qwen 14B Abliterated",
+  "desc": "A reasoning model that thinks before it answers.",
+  "repo": "huihui-ai/DeepSeek-R1-Distill-Qwen-14B-abliterated-v2",
+  "ollama": "ollama run hf.co/huihui-ai/DeepSeek-R1-Distill-Qwen-14B-abliterated-v2",
+  "license": null,
+  "onote": "Ollama runs a GGUF repo. The official repository publishes safetensors, not GGUF, so a GGUF repo may be needed.",
+  "vr": 12
+ },
+ {
+  "slug": "dolphin-mistral-24b",
+  "tier": "16 GB",
+  "name": "Dolphin Mistral 24B Venice Edition",
+  "desc": "Built to follow your prompt, not lecture you.",
+  "repo": "dphn/Dolphin-Mistral-24B-Venice-Edition",
+  "ollama": "ollama run hf.co/dphn/Dolphin-Mistral-24B-Venice-Edition",
+  "license": "apache-2.0",
+  "onote": "Ollama runs a GGUF repo. The official repository publishes safetensors, not GGUF, so a GGUF repo may be needed.",
+  "vr": 16
+ },
+ {
+  "slug": "cydonia-24b",
+  "tier": "16 GB",
+  "name": "Cydonia 24B v2",
+  "desc": "A favourite for creative writing.",
+  "repo": "TheDrummer/Cydonia-24B-v2",
+  "ollama": "ollama run hf.co/TheDrummer/Cydonia-24B-v2",
+  "license": null,
+  "onote": "Ollama runs a GGUF repo. The official repository publishes safetensors, not GGUF, so a GGUF repo may be needed.",
+  "vr": 16
+ },
+ {
+  "slug": "qwq-32b",
+  "tier": "24 GB",
+  "name": "QwQ 32B Abliterated",
+  "desc": "Strong at reasoning and math, no refusals.",
+  "repo": "huihui-ai/QwQ-32B-abliterated",
+  "ollama": "ollama run hf.co/huihui-ai/QwQ-32B-abliterated",
+  "license": "apache-2.0",
+  "onote": "Ollama runs a GGUF repo. The official repository publishes safetensors, not GGUF, so a GGUF repo may be needed.",
+  "vr": 24
+ },
+ {
+  "slug": "llama-3-3-70b",
+  "tier": "Big rig",
+  "name": "Llama 3.3 70B Instruct Abliterated",
+  "desc": "The heavy one, for multi-GPU setups.",
+  "repo": "huihui-ai/Llama-3.3-70B-Instruct-abliterated",
+  "ollama": "ollama run hf.co/huihui-ai/Llama-3.3-70B-Instruct-abliterated",
+  "license": "llama3.3",
+  "onote": "Ollama runs a GGUF repo. The official repository publishes safetensors, not GGUF, so a GGUF repo may be needed.",
+  "vr": 48
+ }
+]
