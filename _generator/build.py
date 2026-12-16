@@ -71,7 +71,8 @@ def head(title, desc, url, img, alt):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Mono:wght@500&family=DM+Sans:opsz,wght@9..40,400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
-<script>try{{var t=localStorage.getItem("fl-theme");if(t)document.documentElement.setAttribute("data-theme",t)}}catch(e){{}}</script>'''
+<script>try{{var t=localStorage.getItem("fl-theme");if(t)document.documentElement.setAttribute("data-theme",t)}}catch(e){{}}</script><script>(function(){{var f=false;try{{f=localStorage.getItem("fl-followed")==="1"}}catch(e){{}}var d=document.documentElement;if(f)d.classList.add("fl-followed");else if(!/bot|crawl|spider|preview|facebookexternalhit|twitter|slack|discord|telegram|whatsapp/i.test(navigator.userAgent))d.classList.add("fl-wall")}})();</script>
+'''
 
 def header():
     return f'''<header class="top"><div class="wrap">
@@ -80,6 +81,24 @@ def header():
   <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch light or dark theme">{SUN}</button>
   <a class="btn coral sm follow-top" href="{FOLLOW}" data-follow target="_blank" rel="noopener">{XG}<span class="t-long">Follow&nbsp;</span>@{HANDLE}</a>
 </div></header>'''
+
+def follow_popup():
+    return f'''<div class="fpop" id="fpop" role="dialog" aria-modal="true" aria-labelledby="fpopTitle" hidden>
+  <div class="fpop-card">
+    <div class="fpop-av"><img src="https://unavatar.io/x/{HANDLE}" alt="@{HANDLE}" width="84" height="84"><span class="fpop-x" aria-hidden="true">{XG}</span></div>
+    <span class="fpop-who">@{HANDLE}</span>
+    <span class="fpop-tag"><i></i>free uncensored models &middot; updated {CHECKED}</span>
+    <h2 id="fpopTitle">Get the next free model first</h2>
+    <p>This list stays free. Follow <b>@{HANDLE}</b> on X and new free uncensored picks reach you before they disappear.</p>
+    <a class="btn coral fpop-go" href="{FOLLOW}" data-follow data-pop-follow target="_blank" rel="noopener">{XG} Follow @{HANDLE} on X</a>
+    <button class="btn fpop-done" type="button" data-followed-check>Done, I followed</button>
+    <p class="fpop-err" data-fpop-err role="alert" hidden></p>
+    <p class="fpop-ok" data-fpop-ok role="status" hidden>Thanks for the follow, opening the list&hellip;</p>
+    <p class="fpop-wait" data-fpop-wait hidden>Followed on X? Tap "Done, I followed" to open the list.</p>
+    <p class="fpop-fine">Follow once and this stays open on this device.</p>
+  </div>
+</div>
+'''
 
 def footer():
     return f'''<div class="wrap"><div class="foot-cta">
@@ -105,7 +124,7 @@ def detail_html(m):
         h += f'<div class="blk"><p class="code-t">{e(m["code"][0])}</p><div class="code"><pre><code>{e(m["code"][2])}</code></pre></div>' + (f'<p>{e(m["note"])}</p>' if m.get("note") else "") + '</div>'
     if m.get("links"):
         h += '<div class="blk links">' + "".join(f'<a href="{e(u)}" target="_blank" rel="noopener">{e(t)} &nearr;</a>' for t, u in m["links"]) + '</div>'
-    h += f'<div class="fol"><div class="me"><img src="https://unavatar.io/x/{HANDLE}" alt="" width="46" height="46" loading="lazy"><div><b>Picked by @{HANDLE}</b><small>New free uncensored picks land on X first.</small></div></div><a class="btn sm" href="{FOLLOW}" target="_blank" rel="noopener">Follow @{HANDLE} on X</a></div>'
+    h += f'<div class="fol"><div class="me"><img src="https://unavatar.io/x/{HANDLE}" alt="" width="46" height="46" loading="lazy"><div><b>Picked by @{HANDLE}</b><small>New free uncensored picks land on X first.</small></div></div><a class="btn sm" href="{FOLLOW}" data-follow target="_blank" rel="noopener">Follow @{HANDLE} on X</a></div>'
     return h
 
 WORDS = [
@@ -166,9 +185,10 @@ def index():
   <div class="sh-head" id="shHead"><span id="shKind"></span><button class="icon-btn" id="shClose" type="button" aria-label="Close">&times;</button></div>
   <div class="sh-body" id="shBody"></div>
 </div>
-<div class="toast" id="toast" role="status"><img data-av src="https://unavatar.io/x/{HANDLE}" alt="" width="38" height="38" loading="lazy"><p><b>Liking the list?</b><br>I post new free uncensored models on X.</p><a class="btn coral sm" id="toastGo" href="{FOLLOW}" data-follow target="_blank" rel="noopener">Follow</a><button class="x" id="toastX" type="button" aria-label="Dismiss">&times;</button></div>
+{follow_popup()}
 <div class="snack" id="snack" role="status"></div>
 <script id="fl-data" type="application/json">{js}</script>
+<script src="/follow.js" defer></script>
 <script src="/app.js" defer></script>
 </body>
 </html>
@@ -190,6 +210,8 @@ def model_page(m):
   <article class="panel"><div class="sh-head k-{m['k']}"><span>{e(KL[m['k']][1])}{" · 18+" if m.get("adult") else ""}</span></div><div class="sh-body">{detail_html(m)}</div></article>
 </main>
 {footer()}
+{follow_popup()}
+<script src="/follow.js" defer></script>
 <script>document.getElementById("themeBtn").onclick=function(){{var r=document.documentElement,t=r.getAttribute("data-theme")==="dark"?"light":"dark";r.setAttribute("data-theme",t);try{{localStorage.setItem("fl-theme",t)}}catch(e){{}}}};</script>
 </body>
 </html>
@@ -198,13 +220,13 @@ def model_page(m):
 def main():
     os.makedirs(OUT, exist_ok=True)
     # clear old generated model dirs that are no longer listed? keep all current ids
-    for f in ("styles.css", "app.js"):
+    for f in ("styles.css", "app.js", "follow.js"):
         shutil.copy(os.path.join(SRC, f), os.path.join(OUT, f))
     open(os.path.join(OUT, "index.html"), "w").write(index())
     for m in E:
         d = os.path.join(OUT, m["id"]); os.makedirs(d, exist_ok=True)
         open(os.path.join(d, "index.html"), "w").write(model_page(m))
-    open(os.path.join(OUT, "404.html"), "w").write(f'''<!DOCTYPE html><html lang="en" data-theme="light"><head>{head("Not found | " + SITE, "This page does not exist. See every free uncensored model.", BASE + "/", BASE + "/og/home.png", SITE)}</head><body>{header()}<main class="wrap mpage"><h2>Nothing here</h2><p><a class="btn ink" href="/">See all {len(E)} free uncensored picks</a></p></main>{footer()}</body></html>''')
+    open(os.path.join(OUT, "404.html"), "w").write(f'''<!DOCTYPE html><html lang="en" data-theme="light"><head>{head("Not found | " + SITE, "This page does not exist. See every free uncensored model.", BASE + "/", BASE + "/og/home.png", SITE)}</head><body>{header()}<main class="wrap mpage"><h2>Nothing here</h2><p><a class="btn ink" href="/">See all {len(E)} free uncensored picks</a></p></main>{footer()}{follow_popup()}<script src="/follow.js" defer></script></body></html>''')
     urls = [BASE + "/"] + [f"{BASE}/{m['id']}/" for m in E]
     open(os.path.join(OUT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n")
     open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")

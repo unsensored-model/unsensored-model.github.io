@@ -115,7 +115,7 @@ function sheetHTML(m){
   if (m.steps) h += '<div class="blk"><h3>' + esc(m.steps[0]) + '</h3><ol>' + m.steps[1].map(function(s){ return '<li>' + esc(s) + '</li>'; }).join("") + '</ol></div>';
   if (m.code) h += '<div class="blk"><p class="code-t">' + esc(m.code[0]) + '</p><div class="code"><button class="copy" type="button" data-copy="' + esc(m.code[2]) + '">Copy</button><pre><code>' + esc(m.code[2]) + '</code></pre></div>' + (m.note ? '<p>' + esc(m.note) + '</p>' : '') + '</div>';
   if (m.links) h += '<div class="blk links">' + m.links.map(function(l){ return '<a href="' + esc(l[1]) + '" target="_blank" rel="noopener">' + esc(l[0]) + ' &nearr;</a>'; }).join("") + '</div>';
-  h += '<div class="fol"><div class="me"><img src="' + AV + '" alt="" width="46" height="46" loading="lazy"><div><b>Picked by @' + HANDLE + '</b><small>New free uncensored picks land on X first.</small></div></div><a class="btn sm" href="' + FOLLOW + '" target="_blank" rel="noopener">Follow @' + HANDLE + ' on X</a></div>';
+  h += '<div class="fol"><div class="me"><img src="' + AV + '" alt="" width="46" height="46" loading="lazy"><div><b>Picked by @' + HANDLE + '</b><small>New free uncensored picks land on X first.</small></div></div><a class="btn sm" href="' + FOLLOW + '" data-follow target="_blank" rel="noopener">Follow @' + HANDLE + ' on X</a></div>';
   var o = order(), i = Math.max(0, o.indexOf(m));
   h += '<div class="sh-nav"><button class="btn sm" type="button" id="shPrev">&larr; Prev</button><span>' + (i + 1) + ' / ' + o.length + '</span><button class="btn sm" type="button" id="shNext">Next &rarr;</button></div>';
   return h;
@@ -174,15 +174,6 @@ document.addEventListener("click", function(e){
   var t = b.getAttribute("data-copy");
   (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function(){ snack("Copied"); }, function(){ snack("Long press to copy"); });
 });
-
-/* follow nudge, closable, once per visit */
-function nudge(){
-  try{ if (sessionStorage.getItem("fl-nudge") || localStorage.getItem("fl-followed")) return; }catch(e){}
-  var t = $("#toast"); t.classList.add("on");
-  $("#toastX").addEventListener("click", function(){ t.classList.remove("on"); try{ sessionStorage.setItem("fl-nudge", "1"); }catch(e){} });
-  $("#toastGo").addEventListener("click", function(){ t.classList.remove("on"); try{ localStorage.setItem("fl-followed", "1"); }catch(e){} });
-}
-setTimeout(nudge, 6000);
 
 setKind("all");
 route();
