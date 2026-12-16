@@ -100,7 +100,7 @@ var cur = null, lastFocus = null, openedHere = false;
 function pageURL(m){ return location.origin + "/" + m.id + "/"; }
 function sheetHTML(m){
   var h = '<h2 id="shTitle">' + esc(m.n) + '</h2><p class="d">' + esc(m.d) + '</p>';
-  var share = "https://x.com/intent/post?text=" + encodeURIComponent(m.n + ", free uncensored AI picks by @" + HANDLE) + "&url=" + encodeURIComponent(pageURL(m));
+  var share = "https://x.com/intent/post?text=" + encodeURIComponent(m.id === "gemini-desktop" ? m.n + ", free AI picks by @" + HANDLE : m.n + ", free uncensored AI picks by @" + HANDLE) + "&url=" + encodeURIComponent(pageURL(m));
   h += '<div class="acts"><a class="btn ink" href="' + esc(m.u) + '" target="_blank" rel="noopener">' + esc(m.ul) + ' &nearr;</a>' +
        '<button class="btn sm" type="button" data-copy="' + esc(pageURL(m)) + '">Copy link</button>' +
        '<a class="btn sm" href="' + share + '" target="_blank" rel="noopener">Share on X</a></div>';
@@ -133,7 +133,7 @@ function openM(id){
   $("#scrim").classList.add("on"); document.body.classList.add("lock");
   $("#shPrev").addEventListener("click", function(){ step(-1); });
   $("#shNext").addEventListener("click", function(){ step(1); });
-  document.title = m.n + ": free & uncensored | Free Uncensored Models";
+  document.title = m.id === "gemini-desktop" ? "Gemini Desktop: free on Mac | Free Uncensored Models" : m.n + ": free & uncensored | Free Uncensored Models";
   setTimeout(function(){ $("#shClose").focus({preventScroll:true}); }, 50);
   return true;
 }

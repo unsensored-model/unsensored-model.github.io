@@ -381,3 +381,20 @@ ADD_IMG = [
 
 E = ADD_WEB + [m for m in E if m["k"] == "web"] + ADD_API + [m for m in E if m["k"] == "api"] + ADD_LOCAL + [m for m in E if m["k"] == "local"] + ADD_IMG + [m for m in E if m["k"] == "image"] + [m for m in E if m["k"] == "hosted"]
 assert len({e["id"] for e in E}) == len(E)
+
+# ===================== 16 Dec 2026: Gemini desktop app (free app, not an uncensored model) =====================
+GEMINI_DESKTOP = dict(id="gemini-desktop", n="Gemini Desktop", k="web", tag="Mac & Windows app", sub="desktop app, free download",
+  free=1, new=1,
+  d="Google's Gemini app for Mac and Windows. Summon it with a shortcut over any app, and on Mac, computer use now works on the free plan.",
+  w="Gemini for desktop is Google's Gemini app for Windows and macOS. Press Alt + Space on Windows or Option + Space on Mac to open it over whatever you are working on. On Mac, computer use lets Gemini handle multi-step tasks across local files, desktop apps and the web in a background window, so your screen and cursor stay free. It launched in November for AI Plus, Pro and Ultra subscribers, and on 15 December 2026 Google made it free. Free computer use is in English for personal Google accounts, users 18 and over, in the US, India, Japan and Korea. The Mac app can also connect to Apple Mail, Notes, Reminders, Calendar and Messages, and can turn folders and notes into docs, decks, spreadsheets, PDFs and web apps. On Windows, Alt + G opens a mini chat over any app, and you can share a window or connect local folders. Windows needs Windows 10 or later, x64 or ARM64. Mac needs an Apple Silicon Mac on macOS Sequoia 15.0 or later. Sign in with your Google account and chat history and memory sync across desktop, web and mobile. Google notes that some features need a Google AI subscription.",
+  u="https://gemini.google/desktop/", ul="Get Gemini Desktop",
+  f=[["Price","Free download"],["Mac","Apple Silicon, macOS 15+"],["Windows","Windows 10 or later"],["Shortcut","Alt or Option + Space"]],
+  steps=["Download and set up", [
+    "Open gemini.google/desktop and click Download for macOS or Download for Windows.",
+    "Install the app, then sign in with your Google account.",
+    "Press Option + Space on Mac or Alt + Space on Windows to open Gemini over your work.",
+    "On Mac, ask Gemini to handle a multi-step task with computer use. It runs in a background window while you keep working.",
+    "On Windows, press Alt + G to open the mini chat over any app."]],
+  links=[["Download for macOS","https://gemini.google/download/mac/"],["Download for Windows","https://gemini.google/download/windows/"]])
+E = [GEMINI_DESKTOP] + E
+assert len({e["id"] for e in E}) == len(E)

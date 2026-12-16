@@ -32,6 +32,7 @@ def og_title(m):
     if k == "local" and m["id"] in NOT_UNC: return m["n"] + ": free local roleplay model, setup + links"
     if m["id"].startswith("perchance"): return m["n"] + ": free, no sign-up, setup + links"
     if m["id"] == "venice-free-plan": return "Venice free plan: free AI chat, 10 prompts a day + setup"
+    if m["id"] == "gemini-desktop": return "Gemini Desktop: free on Mac, setup + links"
     if m["id"] == "cyberrealistic-pony": return m["n"] + ": free open checkpoint, setup + links"
     if m["id"] in ("kobold-lite", "artbot", "ai-horde-text-api", "ai-horde-image-api"): return m["n"] + ": free uncensored models, setup + links"
     return m["n"] + ": free & uncensored, setup + links"
