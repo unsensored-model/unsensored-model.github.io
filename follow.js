@@ -1,42 +1,22 @@
-/* follow prompt + followed state, shared by every page */
+/* follow prompt, two-step like the reference: Follow on X, then confirm with "I've followed" */
 (function(){
 "use strict";
-var KEY = "fl-followed", AT = "fl-follow-at", HANDLE = "heybhumi_";
+var KEY = "fl-unlocked-v2", AT = "fl-follow-at", HANDLE = "heybhumi_", MIN_WAIT = 3000;
 var root = document.documentElement;
-function followed(){ try { return localStorage.getItem(KEY) === "1"; } catch(e){ return root.classList.contains("fl-followed"); } }
-function mark(){ try { localStorage.setItem(KEY, "1"); sessionStorage.removeItem(AT); } catch(e){} }
-
-/* every follow link shows the followed state once the visitor has followed */
-function paint(){
-  var done = followed();
-  Array.prototype.forEach.call(document.querySelectorAll("[data-follow]"), function(a){
-    if (!a.hasAttribute("data-orig")) a.setAttribute("data-orig", a.innerHTML);
-    if (a.hasAttribute("data-pop-follow")) {
-      if (done) { a.classList.add("is-followed"); a.innerHTML = "&#10003; Followed @" + HANDLE; }
-      return;
-    }
-    if (done) {
-      a.classList.add("is-followed");
-      a.innerHTML = a.classList.contains("follow-top") ? "&#10003; Following" : "&#10003; Following @" + HANDLE;
-    } else if (a.classList.contains("is-followed")) {
-      a.classList.remove("is-followed"); a.innerHTML = a.getAttribute("data-orig");
-    }
-  });
-  root.classList.toggle("fl-followed", done);
-}
-paint();
-if (window.MutationObserver) new MutationObserver(function(){ if (document.querySelector("[data-follow]:not([data-orig])")) paint(); }).observe(document.body, {childList:true, subtree:true});
+function unlocked(){ try { return localStorage.getItem(KEY) === "1"; } catch(e){ return root.classList.contains("fl-followed"); } }
+function clickedAt(){ try { return +sessionStorage.getItem(AT) || 0; } catch(e){ return 0; } }
 
 var pop = document.getElementById("fpop");
 var lastFocus = null;
+function q(s){ return pop.querySelector(s); }
 function show(){
-  if (!pop || followed()) { root.classList.remove("fl-wall"); return; }
+  if (!pop || unlocked()) { root.classList.remove("fl-wall"); return; }
   if (/bot|crawl|spider|preview|facebookexternalhit|twitter|slack|discord|telegram|whatsapp/i.test(navigator.userAgent)) { root.classList.remove("fl-wall"); return; }
   lastFocus = document.activeElement;
   pop.hidden = false;
   root.classList.add("fl-wall");
-  try { if (sessionStorage.getItem(AT)) pop.querySelector("[data-fpop-wait]").hidden = false; } catch(e){}
-  setTimeout(function(){ var b = pop.querySelector("[data-pop-follow]"); if (b) b.focus({preventScroll:true}); }, 60);
+  if (clickedAt()) q("[data-fpop-wait]").hidden = false;
+  setTimeout(function(){ var b = q("[data-pop-follow]"); if (b) b.focus({preventScroll:true}); }, 60);
 }
 function hide(){
   if (!pop) return;
@@ -44,40 +24,36 @@ function hide(){
   root.classList.remove("fl-wall");
   if (lastFocus && document.contains(lastFocus) && lastFocus.focus) lastFocus.focus({preventScroll:true});
 }
-function finish(){
-  mark(); paint();
-  if (pop && !pop.hidden) {
-    var go = pop.querySelector("[data-pop-follow]");
-    go.innerHTML = "&#10003; Followed @" + HANDLE; go.classList.add("is-followed");
-    pop.querySelector("[data-fpop-ok]").hidden = false;
-    pop.querySelector("[data-fpop-err]").hidden = true;
-    pop.querySelector("[data-fpop-wait]").hidden = true;
-    pop.querySelector("[data-followed-check]").hidden = true;
-    setTimeout(hide, 1800);
-  }
+function toast(msg){
+  var t = document.getElementById("flToast"); if (!t) return;
+  t.textContent = msg; t.classList.add("on");
+  setTimeout(function(){ t.classList.remove("on"); }, 2600);
+}
+function unlock(){
+  try { localStorage.setItem(KEY, "1"); sessionStorage.removeItem(AT); } catch(e){}
+  root.classList.add("fl-followed");
+  hide();
+  toast("Unlocked, thanks for the follow!");
 }
 show();
 
 document.addEventListener("click", function(e){
-  var t = e.target.closest("a, button"); if (!t) return;
+  var t = e.target.closest("a, button"); if (!t || !pop) return;
   if (t.hasAttribute("data-pop-follow")) {
-    /* main follow button: opens X in a new tab, then the click counts as followed */
+    /* opens X in a new tab; text stays the same, only the hint appears */
     try { sessionStorage.setItem(AT, String(Date.now())); } catch(err){}
-    finish();
+    q("[data-fpop-wait]").hidden = false;
+    q("[data-fpop-err]").hidden = true;
     return;
   }
   if (t.hasAttribute("data-followed-check")) {
-    var at = 0; try { at = +sessionStorage.getItem(AT) || 0; } catch(err){}
-    var err = pop.querySelector("[data-fpop-err]");
-    if (!at) {
-      err.textContent = "Tap \"Follow @" + HANDLE + " on X\" first, follow on X, then come back here.";
+    var at = clickedAt(), err = q("[data-fpop-err]");
+    if (!at || Date.now() - at < MIN_WAIT) {
+      err.textContent = at ? "Not yet, follow @" + HANDLE + " on X first, then come back and tap \"I've followed\"." : "Not yet, tap \"Follow @" + HANDLE + " on X\" first.";
       err.hidden = false; return;
     }
-    finish(); return;
-  }
-  if (t.hasAttribute("data-follow")) {
-    /* header, hero, footer and model follow buttons also count */
-    mark(); setTimeout(function(){ paint(); hide(); }, 300);
+    err.hidden = true;
+    unlock();
   }
 });
 
@@ -92,5 +68,5 @@ document.addEventListener("keydown", function(e){
     else if (!e.shiftKey && document.activeElement === f[f.length-1]) { e.preventDefault(); f[0].focus(); }
   }
 });
-window.addEventListener("storage", function(e){ if (e.key === KEY) { paint(); if (followed()) hide(); } });
+window.addEventListener("storage", function(e){ if (e.key === KEY && unlocked()) { root.classList.add("fl-followed"); hide(); } });
 })();

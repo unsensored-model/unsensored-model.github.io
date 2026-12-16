@@ -239,3 +239,5 @@ html.fl-followed .fpop[hidden]{display:none}
 .btn.coral.is-followed{background:var(--local);color:#16130F;border-color:#16130F}
 .fol .btn.is-followed{background:#16130F;color:#fff}
 .fpop [hidden]{display:none!important}
+.fl-toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);border:var(--bw) solid var(--line);padding:10px 16px;border-radius:999px;font-weight:700;font-size:14px;z-index:90;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;box-shadow:3px 3px 0 var(--sh)}
+.fl-toast.on{opacity:1;transform:translate(-50%,0)}

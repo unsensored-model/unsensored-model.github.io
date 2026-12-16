@@ -71,7 +71,7 @@ def head(title, desc, url, img, alt):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Mono:wght@500&family=DM+Sans:opsz,wght@9..40,400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
-<script>try{{var t=localStorage.getItem("fl-theme");if(t)document.documentElement.setAttribute("data-theme",t)}}catch(e){{}}</script><script>(function(){{var f=false;try{{f=localStorage.getItem("fl-followed")==="1"}}catch(e){{}}var d=document.documentElement;if(f)d.classList.add("fl-followed");else if(!/bot|crawl|spider|preview|facebookexternalhit|twitter|slack|discord|telegram|whatsapp/i.test(navigator.userAgent))d.classList.add("fl-wall")}})();</script>
+<script>try{{var t=localStorage.getItem("fl-theme");if(t)document.documentElement.setAttribute("data-theme",t)}}catch(e){{}}</script><script>(function(){{var f=false;try{{f=localStorage.getItem("fl-unlocked-v2")==="1"}}catch(e){{}}var d=document.documentElement;if(f)d.classList.add("fl-followed");else if(!/bot|crawl|spider|preview|facebookexternalhit|twitter|slack|discord|telegram|whatsapp/i.test(navigator.userAgent))d.classList.add("fl-wall")}})();</script>
 '''
 
 def header():
@@ -91,13 +91,14 @@ def follow_popup():
     <h2 id="fpopTitle">Get the next free model first</h2>
     <p>This list stays free. Follow <b>@{HANDLE}</b> on X and new free uncensored picks reach you before they disappear.</p>
     <a class="btn coral fpop-go" href="{FOLLOW}" data-follow data-pop-follow target="_blank" rel="noopener">{XG} Follow @{HANDLE} on X</a>
-    <button class="btn fpop-done" type="button" data-followed-check>Done, I followed</button>
+    <button class="btn fpop-done" type="button" data-followed-check>I've followed</button>
     <p class="fpop-err" data-fpop-err role="alert" hidden></p>
     <p class="fpop-ok" data-fpop-ok role="status" hidden>Thanks for the follow, opening the list&hellip;</p>
-    <p class="fpop-wait" data-fpop-wait hidden>Followed on X? Tap "Done, I followed" to open the list.</p>
+    <p class="fpop-wait" data-fpop-wait hidden>Followed? Tap "I've followed" to unlock.</p>
     <p class="fpop-fine">Follow once and this stays open on this device.</p>
   </div>
 </div>
+<div class="fl-toast" id="flToast" role="status" aria-live="polite"></div>
 '''
 
 def footer():
