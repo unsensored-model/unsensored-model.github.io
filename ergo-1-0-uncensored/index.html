@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ergo 1.0 Uncensored: hosted &amp; uncensored, providers + pricing | heybhumi</title>
+<meta name="description" content="A refusal removed version of Amazon Ergo 1.0, an open weight mixture of experts model for coding agents, with a 1M token context. Hosted providers, price per 1M tokens, the cheapest way in, and copy paste API setup.">
+<link rel="canonical" href="https://unsensored-model.github.io/ergo-1-0-uncensored">
+<meta property="og:title" content="Ergo 1.0 Uncensored: hosted &amp; uncensored, providers + pricing | heybhumi">
+<meta property="og:description" content="A refusal removed version of Amazon Ergo 1.0, an open weight mixture of experts model for coding agents, with a 1M token context. Hosted providers, price per 1M tokens, the cheapest way in, and copy paste API setup.">
+<meta property="og:image" content="https://unsensored-model.github.io/og/ergo-1-0-uncensored.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Ergo 1.0 Uncensored, hosted, no local GPU, uncensored, by @heybhumi_">
+<meta property="og:url" content="https://unsensored-model.github.io/ergo-1-0-uncensored">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="heybhumi">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ergo 1.0 Uncensored: hosted &amp; uncensored, providers + pricing | heybhumi">
+<meta name="twitter:description" content="A refusal removed version of Amazon Ergo 1.0, an open weight mixture of experts model for coding agents, with a 1M token context. Hosted providers, price per 1M tokens, the cheapest way in, and copy paste API setup.">
+<meta name="twitter:image" content="https://unsensored-model.github.io/og/ergo-1-0-uncensored.png">
+<meta name="twitter:image:alt" content="Ergo 1.0 Uncensored, hosted, no local GPU, uncensored, by @heybhumi_">
+<meta name="theme-color" content="#10140f">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+  <div class="wrap row">
+    <a class="brand" href="/"><span class="mark" aria-hidden="true"></span>Models</a>
+    <a class="by" href="https://x.com/heybhumi_" target="_blank" rel="noopener noreferrer">by @heybhumi_</a>
+  </div>
+</header>
+<main id="content" class="wrap">
+
+  <article class="page">
+    <a class="back" href="/#hosted">All hosted models</a>
+    <p class="pills">
+      <span class="pill solid" style="--tone: #8EC5FF">hosted</span>
+      <span class="pill">no local GPU</span>
+      <span class="pill">abliterated</span>
+    </p>
+    <h1>Ergo 1.0 Uncensored</h1>
+    <p class="desc">A refusal removed version of Amazon Ergo 1.0, an open weight mixture of experts model for coding agents, with a 1M token context.</p>
+    <a class="button" href="https://aimlapi.com/models/aimlapi-ergo-1-0-uncensored" target="_blank" rel="noopener noreferrer">Open on AI/ML API</a>
+    
+    <aside class="license providers">
+      <h2>Providers and pricing</h2>
+      <p>Prices in USD per 1M tokens, checked on 16 December 2026. Providers change prices without notice, so the provider page always wins.</p>
+      <div class="tablewrap">
+      <table>
+        <thead><tr><th>Provider</th><th>Build</th><th>Model id</th><th>Input / 1M</th><th>Output / 1M</th><th>Context</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://aimlapi.com/models/aimlapi-ergo-1-0-uncensored" target="_blank" rel="noopener noreferrer">AI/ML API</a></td><td>Ergo 1.0 Uncensored</td><td><code>aimlapi/ergo-1.0-uncensored</code></td><td>$1.10</td><td>$3.33</td><td>1M</td></tr><tr><td><a href="https://nano-gpt.com/models/text/lyber/ergo-abliterated" target="_blank" rel="noopener noreferrer">NanoGPT</a></td><td>Ergo Abliterated by Lyber</td><td><code>lyber/ergo-abliterated</code></td><td>$1.10</td><td>$3.33</td><td>1M</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </aside>
+    <aside class="license">
+      <h2>Cheapest way to use it</h2>
+      <p>Both hosts charge the same list price, $1.10 per 1M input tokens and $3.33 per 1M output tokens, so pick the one where you already have an account. Both need an API key. NanoGPT lists its Ergo build as not included in its Pro subscription.</p>
+    </aside>
+    <div class="setup hosted">
+      <article>
+        <h2>AI/ML API</h2>
+        <p>Base URL <code>https://api.aimlapi.com/v1</code>. Put your own API key in place of the placeholder.</p>
+        <pre><code>curl https://api.aimlapi.com/v1/chat/completions \
+  -H &quot;Authorization: Bearer $AIMLAPI_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{
+    &quot;model&quot;: &quot;aimlapi/ergo-1.0-uncensored&quot;,
+    &quot;messages&quot;: [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Hello&quot;}]
+  }&#x27;</code></pre>
+      </article>
+      <article>
+        <h2>NanoGPT API, Lyber build</h2>
+        <p>Base URL <code>https://api.nano-gpt.com/api/v1</code>. Put your own API key in place of the placeholder.</p>
+        <pre><code>curl https://api.nano-gpt.com/api/v1/chat/completions \
+  -H &quot;Authorization: Bearer $NANOGPT_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{
+    &quot;model&quot;: &quot;lyber/ergo-abliterated&quot;,
+    &quot;messages&quot;: [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Hello&quot;}]
+  }&#x27;</code></pre>
+      </article>
+      <article>
+        <h2>OpenAI SDK</h2>
+        <p>The same call from Python with the OpenAI SDK, using AI/ML API.</p>
+        <pre><code>from openai import OpenAI
+
+client = OpenAI(base_url=&quot;https://api.aimlapi.com/v1&quot;, api_key=&quot;YOUR_AIMLAPI_KEY&quot;)
+reply = client.chat.completions.create(
+    model=&quot;aimlapi/ergo-1.0-uncensored&quot;,
+    messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Hello&quot;}],
+)
+print(reply.choices[0].message.content)</code></pre>
+      </article>
+    </div>
+    <aside class="license">
+      <h2>Before you use it</h2>
+      <p>Fewer refusals does not mean no rules. Follow the law and the terms of the host you use.</p>
+    </aside>
+  </article>
+
+</main>
+<footer class="bottom">
+  <div class="wrap row">
+    <p>Independent guide by <a class="by" href="https://x.com/heybhumi_" target="_blank" rel="noopener noreferrer">@heybhumi_</a>. Hosted models run on the provider's servers. Check each provider page for current prices and terms.</p>
+  </div>
+</footer>
+</body>
+</html>

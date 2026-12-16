@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Venice Role Play Uncensored: hosted &amp; uncensored, providers + pricing | heybhumi</title>
+<meta name="description" content="Venice&#x27;s fine tuned 24B roleplay model, built for expressive, low refusal character interactions. This is a different model from Venice Uncensored 1.2. Hosted providers, price per 1M tokens, the cheapest way in, and copy paste API setup.">
+<link rel="canonical" href="https://unsensored-model.github.io/venice-role-play-uncensored">
+<meta property="og:title" content="Venice Role Play Uncensored: hosted &amp; uncensored, providers + pricing | heybhumi">
+<meta property="og:description" content="Venice&#x27;s fine tuned 24B roleplay model, built for expressive, low refusal character interactions. This is a different model from Venice Uncensored 1.2. Hosted providers, price per 1M tokens, the cheapest way in, and copy paste API setup.">
+<meta property="og:image" content="https://unsensored-model.github.io/og/venice-role-play-uncensored.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Venice Role Play Uncensored, hosted, no local GPU, uncensored, by @heybhumi_">
+<meta property="og:url" content="https://unsensored-model.github.io/venice-role-play-uncensored">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="heybhumi">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Venice Role Play Uncensored: hosted &amp; uncensored, providers + pricing | heybhumi">
+<meta name="twitter:description" content="Venice&#x27;s fine tuned 24B roleplay model, built for expressive, low refusal character interactions. This is a different model from Venice Uncensored 1.2. Hosted providers, price per 1M tokens, the cheapest way in, and copy paste API setup.">
+<meta name="twitter:image" content="https://unsensored-model.github.io/og/venice-role-play-uncensored.png">
+<meta name="twitter:image:alt" content="Venice Role Play Uncensored, hosted, no local GPU, uncensored, by @heybhumi_">
+<meta name="theme-color" content="#10140f">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+  <div class="wrap row">
+    <a class="brand" href="/"><span class="mark" aria-hidden="true"></span>Models</a>
+    <a class="by" href="https://x.com/heybhumi_" target="_blank" rel="noopener noreferrer">by @heybhumi_</a>
+  </div>
+</header>
+<main id="content" class="wrap">
+
+  <article class="page">
+    <a class="back" href="/#hosted">All hosted models</a>
+    <p class="pills">
+      <span class="pill solid" style="--tone: #E2B6FF">hosted</span>
+      <span class="pill">no local GPU</span>
+      <span class="pill">uncensored</span>
+    </p>
+    <h1>Venice Role Play Uncensored</h1>
+    <p class="desc">Venice&#x27;s fine tuned 24B roleplay model, built for expressive, low refusal character interactions. This is a different model from Venice Uncensored 1.2.</p>
+    <a class="button" href="https://venice.ai/chat?model=venice-uncensored-role-play" target="_blank" rel="noopener noreferrer">Open in Venice chat</a>
+    
+    <aside class="license providers">
+      <h2>Providers and pricing</h2>
+      <p>Prices in USD per 1M tokens, checked on 16 December 2026. Providers change prices without notice, so the provider page always wins.</p>
+      <div class="tablewrap">
+      <table>
+        <thead><tr><th>Provider</th><th>Access</th><th>Model id</th><th>Input / 1M</th><th>Output / 1M</th><th>Context</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://venice.ai/models/venice-uncensored-role-play" target="_blank" rel="noopener noreferrer">Venice</a></td><td>API and browser chat</td><td><code>venice-uncensored-role-play</code></td><td>$0.50</td><td>$2.00</td><td>128K</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </aside>
+    <aside class="license">
+      <h2>Cheapest way to use it</h2>
+      <p>Venice is the only host found for this model. It charges $0.50 per 1M input tokens and $2 per 1M output tokens. You can open it in the Venice browser chat or call the API with a key. Venice model pages say new Venice accounts include a free daily allowance and 500 welcome credits, with no credit card required.</p>
+    </aside>
+    <div class="setup hosted">
+      <article>
+        <h2>Venice API</h2>
+        <p>Base URL <code>https://api.venice.ai/api/v1</code>. Put your own API key in place of the placeholder.</p>
+        <pre><code>curl https://api.venice.ai/api/v1/chat/completions \
+  -H &quot;Authorization: Bearer $VENICE_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{
+    &quot;model&quot;: &quot;venice-uncensored-role-play&quot;,
+    &quot;messages&quot;: [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Hello&quot;}]
+  }&#x27;</code></pre>
+      </article>
+      <article>
+        <h2>OpenAI SDK</h2>
+        <p>The same call from Python with the OpenAI SDK, using Venice API.</p>
+        <pre><code>from openai import OpenAI
+
+client = OpenAI(base_url=&quot;https://api.venice.ai/api/v1&quot;, api_key=&quot;YOUR_VENICE_API_KEY&quot;)
+reply = client.chat.completions.create(
+    model=&quot;venice-uncensored-role-play&quot;,
+    messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Hello&quot;}],
+)
+print(reply.choices[0].message.content)</code></pre>
+      </article>
+    </div>
+    <aside class="license">
+      <h2>Before you use it</h2>
+      <p>Fewer refusals does not mean no rules. Follow the law and the terms of the host you use.</p>
+    </aside>
+  </article>
+
+</main>
+<footer class="bottom">
+  <div class="wrap row">
+    <p>Independent guide by <a class="by" href="https://x.com/heybhumi_" target="_blank" rel="noopener noreferrer">@heybhumi_</a>. Hosted models run on the provider's servers. Check each provider page for current prices and terms.</p>
+  </div>
+</footer>
+</body>
+</html>
