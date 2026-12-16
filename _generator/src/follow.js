@@ -1,16 +1,17 @@
 /* follow prompt, two-step like the reference: Follow on X, then confirm with "I've followed" */
 (function(){
 "use strict";
-var KEY = "fl-unlocked-v2", AT = "fl-follow-at", HANDLE = "heybhumi_", MIN_WAIT = 3000;
+var AT = "fl-follow-at", HANDLE = "heybhumi_", MIN_WAIT = 3000;
 var root = document.documentElement;
-function unlocked(){ try { return localStorage.getItem(KEY) === "1"; } catch(e){ return root.classList.contains("fl-followed"); } }
+/* no saved unlock: the popup shows again on every fresh page load */
+var unlockedNow = false;
 function clickedAt(){ try { return +sessionStorage.getItem(AT) || 0; } catch(e){ return 0; } }
 
 var pop = document.getElementById("fpop");
 var lastFocus = null;
 function q(s){ return pop.querySelector(s); }
 function show(){
-  if (!pop || unlocked()) { root.classList.remove("fl-wall"); return; }
+  if (!pop || unlockedNow) { root.classList.remove("fl-wall"); return; }
   if (/bot|crawl|spider|preview|facebookexternalhit|twitter|slack|discord|telegram|whatsapp/i.test(navigator.userAgent)) { root.classList.remove("fl-wall"); return; }
   lastFocus = document.activeElement;
   pop.hidden = false;
@@ -30,8 +31,8 @@ function toast(msg){
   setTimeout(function(){ t.classList.remove("on"); }, 2600);
 }
 function unlock(){
-  try { localStorage.setItem(KEY, "1"); sessionStorage.removeItem(AT); } catch(e){}
-  root.classList.add("fl-followed");
+  unlockedNow = true;
+  try { sessionStorage.removeItem(AT); } catch(e){}
   hide();
   toast("Unlocked, thanks for the follow!");
 }
@@ -68,5 +69,11 @@ document.addEventListener("keydown", function(e){
     else if (!e.shiftKey && document.activeElement === f[f.length-1]) { e.preventDefault(); f[0].focus(); }
   }
 });
-window.addEventListener("storage", function(e){ if (e.key === KEY && unlocked()) { root.classList.add("fl-followed"); hide(); } });
+/* back/forward cache restore counts as opening the site again */
+window.addEventListener("pageshow", function(e){
+  if (!e.persisted || !pop) return;
+  unlockedNow = false;
+  q("[data-fpop-wait]").hidden = true; q("[data-fpop-err]").hidden = true;
+  show();
+});
 })();
